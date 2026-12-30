@@ -1,26 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Static Blog
+
+A static blog built with Next.js Pages Router.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the website.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Features
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+- Shared layout and navigation.
+- Homepage displaying blog posts.
+- Individual blog post pages generated from Markdown files.
+- Markdown parsing and rendering using `gray-matter` and `remark`.
+- Static Site Generation (SSG) using `getStaticProps` and `getStaticPaths`.
+- API Routes for handling HTTP requests.
+- Static HTML export.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Markdown Content
+
+Blog posts are stored as Markdown files in the `posts/` directory.
+
+Each post includes frontmatter metadata such as its title and date, followed by its Markdown content.
+
+The application reads and processes these files using `lib/posts.js`.
 
 ## API Routes
 
@@ -32,31 +46,57 @@ The endpoint:
 - Responds with JSON data: `{ "name": "John Doe" }`.
 
 To test it:
+
 1. Start the development server with `npm run dev`.
-2. Visit `http://localhost:3000/api/hello`.
+2. Visit [http://localhost:3000/api/hello](http://localhost:3000/api/hello).
 3. Verify that the JSON response is returned.
 
 **API Routes vs. Static Generation**
 
-- Static pages and blog posts are generated at build time using `getStaticProps` and `getStaticPaths`.
+- Static pages and blog posts are generated at build time.
 - API Routes execute on the server when a request is received.
-- API Routes require a running server and are not supported by Next.js static export.
+- API Routes require a running server and are not supported by static export.
 
-The API endpoint was tested successfully, and `npm run lint` and `npm run build` both passed.
+## Static Export
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project uses `output: "export"` in `next.config.mjs` to generate a static version of the website.
+
+To generate the static export:
+
+```bash
+npm run build
+```
+
+The exported files are generated in the `out/` directory.
+
+The export includes:
+- Homepage (`index.html`)
+- About page (`about.html`)
+- Individual blog post pages
+- Supporting JavaScript, CSS, and other static assets
+
+To test the exported website locally, run:
+
+```bash
+python -m http.server 8000 --directory out
+```
+
+Then open [http://localhost:8000](http://localhost:8000).
+
+**Note:** API Routes are not included in the static export. The `/api/hello` endpoint must be tested separately using the Next.js development server.
+
+## Testing
+
+The following checks have been performed:
+
+- `npm run lint` — passed.
+- `npm run build` — passed.
+- API endpoint tested successfully.
+- Static export generated successfully.
+- Exported homepage, About page, and both blog posts tested locally.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Next.js Pages Router](https://nextjs.org/docs/pages)
+- [Next.js Static Exports](https://nextjs.org/docs/pages/guides/static-exports)
