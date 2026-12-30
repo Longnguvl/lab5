@@ -22,6 +22,28 @@ You can start editing the page by modifying `pages/index.js`. The page auto-upda
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
 
+## API Routes
+
+This project includes an API endpoint at `/api/hello`, implemented in `pages/api/hello.js`.
+
+The endpoint:
+- Handles HTTP requests using a Next.js API Route handler.
+- Returns an HTTP 200 status code.
+- Responds with JSON data: `{ "name": "John Doe" }`.
+
+To test it:
+1. Start the development server with `npm run dev`.
+2. Visit `http://localhost:3000/api/hello`.
+3. Verify that the JSON response is returned.
+
+**API Routes vs. Static Generation**
+
+- Static pages and blog posts are generated at build time using `getStaticProps` and `getStaticPaths`.
+- API Routes execute on the server when a request is received.
+- API Routes require a running server and are not supported by Next.js static export.
+
+The API endpoint was tested successfully, and `npm run lint` and `npm run build` both passed.
+
 This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
