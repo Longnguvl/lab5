@@ -59,7 +59,10 @@ To test it:
 
 ## Static Export
 
-The project uses `output: "export"` in `next.config.mjs` to generate a static version of the website.
+The project uses conditional configuration in `next.config.mjs`:
+
+- During development, `output: "export"` is omitted, allowing API Routes to work.
+- During production builds, `output: "export"` is enabled to generate a static version of the website.
 
 To generate the static export:
 
@@ -91,9 +94,9 @@ The following checks have been performed:
 
 - `npm run lint` — passed.
 - `npm run build` — passed.
-- API endpoint tested successfully.
+- API endpoint tested successfully in development mode.
 - Static export generated successfully.
-- Exported homepage, About page, and both blog posts tested locally.
+- Exported homepage, About page, and both blog posts verified.
 
 ## Learn More
 
